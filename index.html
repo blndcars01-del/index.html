@@ -1,1 +1,479 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BLNDCARS POS</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #14161b;
+      --panel-2: #1c1f26;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #2a2f3a;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 13, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.5px; font-size: 17px; }
+    .brand span { color: var(--accent); }
+    .top-actions { display: flex; gap: 6px; }
+    button, .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.ok { background: #15803d; border-color: #16a34a; color: #fff; }
+    button.danger { background: #7f1d1d; border-color: #991b1b; color: #fecaca; }
+    main { padding: 14px; max-width: 960px; margin: 0 auto; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 700px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
+    .green { color: var(--accent-2); }
+    .warn { color: var(--warn); }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    input, select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { color: var(--muted); font-weight: 600; }
+    .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    nav.bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    nav.bottom button {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    nav.bottom button.active { color: #fff; background: var(--panel-2); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">BLND<span>CARS</span> POS</div>
+    <div class="top-actions">
+      <button onclick="exportBackup()">Export JSON</button>
+      <button onclick="document.getElementById('importFile').click()">Import</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    </div>
+  </header>
 
+  <main>
+    <section class="stats">
+      <div class="card">
+        <div class="stat-label">کۆیا فرۆشتنێ</div>
+        <div class="stat-val" id="sumSales">0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">قازانجا صافی</div>
+        <div class="stat-val green" id="sumProfit">0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">خەرجی</div>
+        <div class="stat-val warn" id="sumExpense">0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">صافی پشتی خەرجی</div>
+        <div class="stat-val" id="sumNet">0</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SELL -->
+    <section id="tab-sell" class="tab active">
+      <div class="card">
+        <h3>گەڕیان ب بارکۆد یان ناڤ</h3>
+        <div class="grid grid-2">
+          <input id="searchInput" placeholder="بارکۆد (1001) یان ناڤێ کەرەستەیێ..." oninput="renderSellProducts()" />
+          <input id="carInput" placeholder="ناڤێ ترۆمبێلێ / خزمەتگوزاری (ئارەزوومەندانە)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>کەرەستەیێن بەردەست</h3>
+        <div id="sellProducts"></div>
+      </div>
+
+      <div class="card">
+        <h3>پسوولا نۆکە</h3>
+        <div id="cartList"><div class="muted">هیچ کەرەستەیەک د پسوولێ دا نینە.</div></div>
+        <div class="grid grid-2" style="margin-top:10px">
+          <input id="serviceFee" type="number" placeholder="پارێ کاری / بەستن (دینار)" value="0" oninput="renderCart()" />
+          <button class="ok" onclick="completeSale()">تەمامکرنا فرۆشتنێ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRODUCTS -->
+    <section id="tab-products" class="tab">
+      <div class="card">
+        <h3>زێدەکرنا کەرەستەیێ نوی</h3>
+        <div class="grid grid-3">
+          <input id="pBarcode" placeholder="بارکۆد (1003)" />
+          <input id="pName" placeholder="ناڤێ کەرەستەیێ" />
+          <input id="pCat" placeholder="پۆل (لایت، مات...)" />
+          <input id="pBuy" type="number" placeholder="نرخی کڕینێ" />
+          <input id="pSell" type="number" placeholder="نرخی فرۆشتنێ" />
+          <input id="pStock" type="number" placeholder="عدەد (مەخزەن)" />
+        </div>
+        <button class="primary" style="margin-top:10px;width:100%" onclick="addProduct()">زێدە بکە</button>
+      </div>
+
+      <div class="card">
+        <h3>مەخزەن</h3>
+        <table>
+          <thead><tr><th>بارکۆد</th><th>ناڤ</th><th>کڕین/فرۆشتن</th><th>عدەد</th><th></th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPENSES -->
+    <section id="tab-expenses" class="tab">
+      <div class="card">
+        <h3>تۆمارکرنا خەرجییێ</h3>
+        <div class="grid grid-2">
+          <input id="eDesc" placeholder="وەسف (تیپ، کرێ، پێداویستی...)" />
+          <input id="eAmount" type="number" placeholder="بڕ" />
+        </div>
+        <button class="primary" style="margin-top:10px;width:100%" onclick="addExpense()">تۆمار بکە</button>
+      </div>
+
+      <div class="card">
+        <h3>لیستا خەرجییان</h3>
+        <table>
+          <thead><tr><th>رێکەفت</th><th>وەسف</th><th>بڕ</th><th></th></tr></thead>
+          <tbody id="expensesTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: SALES -->
+    <section id="tab-sales" class="tab">
+      <div class="card">
+        <h3>مێژوویا فرۆشتنان</h3>
+        <table>
+          <thead><tr><th>رێکەفت</th><th>ترۆمبێل/کەرەستە</th><th>کۆ</th><th>قازانج</th></tr></thead>
+          <tbody id="salesTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="active" onclick="switchTab('sell', this)">فرۆشتن</button>
+    <button onclick="switchTab('products', this)">مەخزەن</button>
+    <button onclick="switchTab('expenses', this)">خەرجی</button>
+    <button onclick="switchTab('sales', this)">مێژوو</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'blndcars_pos_v1';
+    const defaultData = {
+      products: [
+        { id: 1, barcode: '1001', name: 'لایتێ لێد (LED)', cat: 'ڕووناکی', buy: 10000, sell: 18000, stock: 15 },
+        { id: 2, barcode: '1002', name: 'ستیکەرا ڕەش یا مات', cat: 'دیزاین', buy: 5000, sell: 12000, stock: 20 }
+      ],
+      sales: [],
+      expenses: []
+    };
+
+    let state = loadState();
+    let cart = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function fmt(n) { return Number(n || 0).toLocaleString(); }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function addProduct() {
+      const barcode = document.getElementById('pBarcode').value.trim();
+      const name = document.getElementById('pName').value.trim();
+      const cat = document.getElementById('pCat').value.trim() || 'گشتی';
+      const buy = Number(document.getElementById('pBuy').value || 0);
+      const sell = Number(document.getElementById('pSell').value || 0);
+      const stock = Number(document.getElementById('pStock').value || 0);
+      if (!name) return alert('ناڤێ کەرەستەیێ بنڤیسە.');
+      state.products.push({ id: Date.now(), barcode, name, cat, buy, sell, stock });
+      ['pBarcode','pName','pCat','pBuy','pSell','pStock'].forEach(id => document.getElementById(id).value = '');
+      saveState();
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+    }
+
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return alert('عدەد د مەخزەنی دا نەمایە.');
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty >= p.stock) return alert('ژ عدەدێ مەخزەنی زێدەترە.');
+        existing.qty++;
+      } else {
+        cart.push({ id: p.id, name: p.name, buy: p.buy, sell: p.sell, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const el = document.getElementById('cartList');
+      if (!cart.length) {
+        el.innerHTML = '<div class="muted">هیچ کەرەستەیەک د پسوولێ دا نینە.</div>';
+        return;
+      }
+      el.innerHTML = cart.map((c, i) => `
+        <div class="cart-item">
+          <div><b>${c.name}</b> <span class="muted">x${c.qty}</span></div>
+          <div>${fmt(c.sell * c.qty)} <button class="danger" onclick="removeCart(${i})">×</button></div>
+        </div>
+      `).join('');
+    }
+
+    function removeCart(i) { cart.splice(i, 1); renderCart(); }
+
+    function completeSale() {
+      const fee = Number(document.getElementById('serviceFee').value || 0);
+      if (!cart.length && fee <= 0) return alert('کەرەستەکێ هەڵبژێرە یان پارێ کاری بنڤیسە.');
+      let total = fee;
+      let profit = fee;
+      const itemsSummary = [];
+
+      for (const item of cart) {
+        const p = state.products.find(x => x.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+        total += item.sell * item.qty;
+        profit += (item.sell - item.buy) * item.qty;
+        itemsSummary.push(`${item.name} (${item.qty})`);
+      }
+
+      const car = document.getElementById('carInput').value.trim();
+      const label = [car, itemsSummary.join(', ') || 'خزمەتگوزاری'].filter(Boolean).join(' — ');
+
+      state.sales.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('en-CA'),
+        label,
+        total,
+        profit
+      });
+
+      cart = [];
+      document.getElementById('serviceFee').value = 0;
+      document.getElementById('carInput').value = '';
+      renderCart();
+      saveState();
+      alert('فرۆشتن ب سەرکەفتی هاتە تۆمارکرن.');
+    }
+
+    function addExpense() {
+      const desc = document.getElementById('eDesc').value.trim();
+      const amount = Number(document.getElementById('eAmount').value || 0);
+      if (!desc || amount <= 0) return alert('وەسف و بڕی بنڤیسە.');
+      state.expenses.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('en-CA'),
+        desc,
+        amount
+      });
+      document.getElementById('eDesc').value = '';
+      document.getElementById('eAmount').value = '';
+      saveState();
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveState();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `blndcars-pos-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data || !Array.isArray(data.products)) return alert('فایلێ JSON یێ دروست نینە.');
+          state = {
+            products: data.products || [],
+            sales: data.sales || [],
+            expenses: data.expenses || []
+          };
+          saveState();
+          alert('باکئەپ ب سەرکەفتی زڤڕیڤە.');
+        } catch {
+          alert('خەلەتی د خوێندنا فایلێ JSON دا.');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    function renderSellProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const list = state.products.filter(p =>
+        (p.name || '').toLowerCase().includes(q) ||
+        (p.barcode || '').toLowerCase().includes(q)
+      );
+      document.getElementById('sellProducts').innerHTML = list.map(p => `
+        <div class="cart-item">
+          <div>
+            <b>${p.name}</b> <span class="muted">#${p.barcode || '-'}</span><br/>
+            <span class="muted">نرخ: ${fmt(p.sell)} | مەخزەن: ${p.stock}</span>
+          </div>
+          <button class="primary" onclick="addToCart(${p.id})">+ زێدە</button>
+        </div>
+      `).join('') || '<div class="muted">هیچ کەرەستەیەک نەهاتە دیتن.</div>';
+    }
+
+    function renderAll() {
+      const salesSum = state.sales.reduce((a, b) => a + Number(b.total || 0), 0);
+      const profitSum = state.sales.reduce((a, b) => a + Number(b.profit || 0), 0);
+      const expSum = state.expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const net = profitSum - expSum;
+
+      document.getElementById('sumSales').textContent = fmt(salesSum);
+      document.getElementById('sumProfit').textContent = fmt(profitSum);
+      document.getElementById('sumExpense').textContent = fmt(expSum);
+      document.getElementById('sumNet').textContent = fmt(net);
+
+      renderSellProducts();
+
+      document.getElementById('productsTable').innerHTML = state.products.map(p => `
+        <tr>
+          <td>${p.barcode || '-'}</td>
+          <td>${p.name}</td>
+          <td>${fmt(p.buy)} / ${fmt(p.sell)}</td>
+          <td>${p.stock}</td>
+          <td class="row-actions"><button class="danger" onclick="deleteProduct(${p.id})">ژێبە</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('expensesTable').innerHTML = state.expenses.map(e => `
+        <tr>
+          <td>${e.date}</td>
+          <td>${e.desc}</td>
+          <td>${fmt(e.amount)}</td>
+          <td class="row-actions"><button class="danger" onclick="deleteExpense(${e.id})">ژێبە</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('salesTable').innerHTML = state.sales.map(s => `
+        <tr>
+          <td>${s.date}</td>
+          <td>${s.label}</td>
+          <td>${fmt(s.total)}</td>
+          <td class="green">${fmt(s.profit)}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
