@@ -50,95 +50,28 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand img, .lock-logo, .settings-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #0b0d10;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); background: #0b0d10; flex-shrink: 0;
     }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--gold);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-title { font-weight: 800; font-size: 16px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .btn-gold { background: var(--gold); color: #0b0d10; border-color: var(--gold); }
+    .btn-red { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 5px 8px; font-size: 11px; }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #0b0d10;
-      border-color: var(--gold);
-    }
+    .container { max-width: 920px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    .btn-red {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
     .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .kpi .val { font-size: 20px; font-weight: 800; }
     .val.gold { color: var(--gold); }
@@ -146,108 +79,46 @@
     .val.red { color: var(--red); }
 
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-
-    .card h3 {
-      margin: 0;
-      font-size: 15px;
-      color: var(--gold);
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card h3 { margin: 0; font-size: 15px; color: var(--gold); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     input, select {
-      width: 100%;
-      background: #0b0d10;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 14px;
-      outline: none;
+      width: 100%; background: #0b0d10; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; font-size: 14px; outline: none;
     }
-
     input:focus, select:focus { border-color: var(--gold); }
 
     .item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
     }
-
     .item-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: rgba(11, 13, 16, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(11, 13, 16, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
-
     .nav-btn {
-      background: none;
-      border: 0;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 2px;
-      border-radius: 10px;
-      cursor: pointer;
+      background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 700;
+      padding: 6px 2px; border-radius: 10px; cursor: pointer;
     }
-
-    .nav-btn.active {
-      color: var(--gold);
-      background: var(--gold-soft);
-    }
+    .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
 
     .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
+      position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at top, #1b212d 0%, #090b0e 65%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-
     .lock-box {
-      width: 100%;
-      max-width: 360px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      width: 100%; max-width: 360px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-
     .lock-logo { width: 96px; height: 96px; }
     .err { color: #f87171; font-size: 13px; min-height: 18px; }
     .ok { color: #4ade80; font-size: 13px; min-height: 18px; }
@@ -256,7 +127,6 @@
 </head>
 <body>
 
-  
   <div id="lockScreen" class="lock-screen">
     <div class="lock-box">
       <img id="lockLogo" class="lock-logo" src="logo.png" alt="Logo" />
@@ -268,7 +138,6 @@
     </div>
   </div>
 
-  
   <header class="topbar">
     <div class="brand">
       <img id="topLogo" src="logo.png" alt="Logo" />
@@ -287,7 +156,6 @@
   </header>
 
   <main class="container">
-    
     <div class="kpi-grid">
       <div class="kpi"><div class="label">کۆیا فروشتنێ</div><div id="kpiSales" class="val gold">0</div></div>
       <div class="kpi"><div class="label">قازانجا صافی</div><div id="kpiProfit" class="val green">0</div></div>
@@ -295,11 +163,11 @@
       <div class="kpi"><div class="label">صافی پشتی خەرجی</div><div id="kpiNet" class="val">0</div></div>
     </div>
 
-    
     <section id="tab-dash" class="tab-panel">
       <div class="card">
         <h3>داشبۆردا بلەز</h3>
         <div id="dashSummary" class="item-meta"></div>
+        <div id="lowStockAlert" class="item-meta" style="color:#fbbf24;"></div>
       </div>
       <div class="card">
         <h3>دوماهی فروشتن</h3>
@@ -307,7 +175,6 @@
       </div>
     </section>
 
-    
     <section id="tab-pos" class="tab-panel hidden">
       <div class="card">
         <h3>گەڕیان ب بارکۆد یان ناڤ</h3>
@@ -321,16 +188,19 @@
       </div>
 
       <div class="card">
-        <h3>پسووڵا نۆکە</h3>
+        <h3>پسووڵا نۆکە (قەڵەم و وەرەقە)</h3>
         <div id="cartList"></div>
+        <div class="item-meta">کۆیا داشکاندنێ: <strong id="cartDiscount" style="color:#4ade80;">0</strong></div>
         <div class="row" style="align-items:center;justify-content:space-between;">
           <strong>کۆ: <span id="cartTotal" style="color:var(--gold);">0</span></strong>
-          <button class="btn btn-gold" onclick="checkout()">تەمامکرنا فروشتنێ</button>
+          <div class="row">
+            <button class="btn" onclick="shareReceipt()">WhatsApp / کۆپی</button>
+            <button class="btn btn-gold" onclick="checkout()">تەمامکرنا فروشتنێ</button>
+          </div>
         </div>
       </div>
     </section>
 
-    
     <section id="tab-stock" class="tab-panel hidden">
       <div class="card">
         <h3>زێدەکرنا کەلوپەلی</h3>
@@ -349,11 +219,17 @@
       </div>
     </section>
 
-    
     <section id="tab-exp" class="tab-panel hidden">
       <div class="card">
-        <h3>تۆمارکرنا خەرجیێ</h3>
-        <input id="eTitle" placeholder="جۆرێ خەرجیێ (کرێ، کارەبا، چا...)" />
+        <h3>تۆمارکرنا خەرجیێ (قەڵەم و وەرەقە)</h3>
+        <div class="row">
+          <button type="button" class="btn" onclick="fillExp('کرێیا دوکانێ', 'کرێیا هەیڤانە یا دوکانێ')">کرێیا دوکانێ</button>
+          <button type="button" class="btn" onclick="fillExp('کرێیا کارەبێ', 'مۆلیدە و کارەبا')">کرێیا کارەبێ</button>
+          <button type="button" class="btn" onclick="fillExp('خارن و ڤەخارن', 'تێشت و چا')">خارن و ڤەخارن</button>
+          <button type="button" class="btn" onclick="fillExp('مەسروفێ وان', 'مەسروفێ وان')">مەسروفێ وان</button>
+        </div>
+        <input id="eTitle" placeholder="جۆرێ خەرجیێ" />
+        <input id="eNote" placeholder="تێبینی (وەکی قەڵەمی: بۆ کێ یان چەوا...)" />
         <input id="eAmount" type="number" placeholder="بڕێ پارەی" />
         <button class="btn btn-gold" onclick="addExpense()">تۆمار بکە</button>
       </div>
@@ -363,7 +239,6 @@
       </div>
     </section>
 
-    
     <section id="tab-settings" class="tab-panel hidden">
       <div class="card">
         <h3>ڕێکخستنێن گشتی و براند</h3>
@@ -373,7 +248,7 @@
             هەڵبژاردنا لۆگۆی ژ مۆبایلێ
             <input type="file" accept="image/*" style="display:none;" onchange="uploadLogo(event)" />
           </label>
-          <button class="btn" onclick="resetLogo()">لۆگۆیێ default (logo.png)</button>
+          <button class="btn" onclick="resetLogo()">لۆگۆیێ default</button>
         </div>
         <input id="cfgName" placeholder="ناڤێ بەرنامەی (BLNDCARS POS)" />
         <input id="cfgSub" placeholder="ژێرناڤ (جوانکاریا بلند)" />
@@ -387,12 +262,17 @@
           <option value="1">قفلکرنا بەرنامەی: چالاک</option>
           <option value="0">قفلکرنا بەرنامەی: ڕاوەستیای</option>
         </select>
+        <select id="cfgAutoLock">
+          <option value="1">Auto-Lock دەمێ دەرکەفتنێ: چالاک</option>
+          <option value="0">Auto-Lock: ڕاوەستیای</option>
+        </select>
         <button class="btn btn-gold" onclick="saveSecurity()">سەیڤکرنا پاسۆردی</button>
         <div id="settingsMsg" class="ok"></div>
       </div>
 
       <div class="card">
-        <h3>مێژوو و پاککرن</h3>
+        <h3>مێژوو و گەڕیان</h3>
+        <input id="historySearch" placeholder="گەڕیان ب ناڤێ مشتەری / ترۆمبێلێ..." oninput="renderHistory()" />
         <div id="historyList"></div>
         <button class="btn btn-red" onclick="resetAllData()">Reset هەمی داتایان</button>
       </div>
@@ -408,15 +288,16 @@
   </nav>
 
   <script>
-    const DB_KEY = "blndcars_pos_v2";
+    const DB_KEY = "blndcars_pos_v3";
     const defaultData = {
       brandName: "BLNDCARS POS",
       brandSub: "جوانکاریا بلند — داشبۆرد",
       logo: "logo.png",
       pin: "1234",
       lockEnabled: true,
+      autoLock: true,
       products: [
-        { id: 1, code: "1001", name: "لایتی لێد (LED)", cost: 12000, price: 18000, qty: 15 },
+        { id: 1, code: "1001", name: "زینۆن (Xenon)", cost: 3000, price: 5000, qty: 15 },
         { id: 2, code: "1002", name: "ستیکەرا ڕەش یا مات", cost: 7000, price: 12000, qty: 20 }
       ],
       sales: [],
@@ -458,6 +339,7 @@
       document.getElementById("cfgName").value = db.brandName;
       document.getElementById("cfgSub").value = db.brandSub;
       document.getElementById("cfgLockEnabled").value = db.lockEnabled ? "1" : "0";
+      document.getElementById("cfgAutoLock").value = db.autoLock ? "1" : "0";
     }
 
     function lockApp() {
@@ -480,6 +362,12 @@
       if (e.key === "Enter") document.getElementById("unlockBtn").click();
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && db.lockEnabled && db.autoLock) {
+        lockApp();
+      }
+    });
+
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
       document.getElementById("tab-" + tab).classList.remove("hidden");
@@ -499,6 +387,11 @@
       document.getElementById("kpiProfit").textContent = fmt(profitTotal);
       document.getElementById("kpiExpense").textContent = fmt(expenseTotal);
       document.getElementById("kpiNet").textContent = fmt(netTotal);
+
+      const lowStock = db.products.filter(p => p.qty <= 3);
+      document.getElementById("lowStockAlert").textContent = lowStock.length
+        ? `هۆشدارییا مەخزەنی: ${lowStock.map(p => `${p.name} (${p.qty})`).join("، ")}`
+        : "مەخزەن ب ڕێک و پێکی یە.";
 
       document.getElementById("dashSummary").textContent =
         `کەلوپەل: ${db.products.length} | فروشتن: ${db.sales.length} | خەرجی: ${db.expenses.length}`;
@@ -535,8 +428,43 @@
       if (existing) {
         if (existing.qty < prod.qty) existing.qty++;
       } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, cost: prod.cost, qty: 1 });
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: prod.price,
+          originalPrice: prod.price,
+          cost: prod.cost,
+          qty: 1,
+          note: ""
+        });
       }
+      renderCart();
+    }
+
+    function changeCartQty(index, delta) {
+      const prod = db.products.find(p => p.id === cart[index].id);
+      const nextQty = cart[index].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else if (!prod || nextQty <= prod.qty) {
+        cart[index].qty = nextQty;
+      }
+      renderCart();
+    }
+
+    function updateCartPrice(index, newPrice) {
+      const val = Number(newPrice);
+      if (Number.isNaN(val) || val < 0) return;
+      cart[index].price = val;
+      renderCart();
+    }
+
+    function updateCartNote(index, noteText) {
+      cart[index].note = noteText;
+    }
+
+    function removeCart(i) {
+      cart.splice(i, 1);
       renderCart();
     }
 
@@ -545,40 +473,123 @@
       if (!cart.length) {
         el.innerHTML = `<div class="item-meta">هیچ کەلوپەلەک د پسووڵێ دا نینە.</div>`;
         document.getElementById("cartTotal").textContent = "0";
+        document.getElementById("cartDiscount").textContent = "0";
         return;
       }
-      el.innerHTML = cart.map((c, i) => `
-        <div class="item-row">
-          <div><strong>${c.name}</strong><div class="item-meta">${c.qty} × ${fmt(c.price)}</div></div>
-          <button class="btn btn-red" onclick="removeCart(${i})">✕</button>
-        </div>
-      `).join("");
+
+      let discountSum = 0;
+      el.innerHTML = cart.map((c, i) => {
+        const base = c.originalPrice ?? c.price;
+        const diff = (base - c.price) * c.qty;
+        if (diff > 0) discountSum += diff;
+
+        const statusText = diff > 0
+          ? `داشکاندن: -${fmt(diff)}`
+          : diff < 0
+            ? `زێدەکرن: +${fmt(Math.abs(diff))}`
+            : "بێ داشکاندن";
+
+        return `
+          <div class="item-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>${c.name}</strong>
+                <div class="item-meta">نرخێ مەخزەنی: ${fmt(base)} | عەدەد: ${c.qty}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-sm" onclick="changeCartQty(${i}, -1)">-</button>
+                <button class="btn btn-sm" onclick="changeCartQty(${i}, 1)">+</button>
+                <button class="btn btn-red btn-sm" onclick="removeCart(${i})">✕</button>
+              </div>
+            </div>
+
+            <div class="row" style="width:100%;">
+              <input
+                type="number"
+                value="${c.price}"
+                min="0"
+                placeholder="نرخێ تو دایێ"
+                style="flex:1;padding:8px 10px;font-size:13px;"
+                onchange="updateCartPrice(${i}, this.value)"
+              />
+              <input
+                type="text"
+                value="${c.note || ""}"
+                placeholder="تێبینی (وەکی قەڵەمی)..."
+                style="flex:1.4;padding:8px 10px;font-size:13px;"
+                oninput="updateCartNote(${i}, this.value)"
+              />
+            </div>
+
+            <div class="item-meta" style="color:${diff > 0 ? "#4ade80" : "var(--muted)"};">
+              ${statusText} — کۆیا ئەو کەلوپەلی: ${fmt(c.price * c.qty)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
       const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
       document.getElementById("cartTotal").textContent = fmt(total);
+      document.getElementById("cartDiscount").textContent = fmt(discountSum);
     }
 
-    function removeCart(i) {
-      cart.splice(i, 1);
-      renderCart();
+    function buildReceiptText(customer, items, total, discount, dateStr) {
+      const lines = items.map(it => {
+        const orig = it.originalPrice ?? it.soldPrice;
+        const d = (orig - it.soldPrice) * it.qty;
+        return `- ${it.name} (${it.qty}x): ئەسلی ${fmt(orig)} → دایە ${fmt(it.soldPrice)}${d > 0 ? ` [داشکاندن -${fmt(d)}]` : ""}${it.note ? ` (${it.note})` : ""}`;
+      }).join("\n");
+      return `${db.brandName}\nمشتەری: ${customer || "مشتەری"}\nڕێکەفت: ${dateStr}\n${lines}\nداشکاندن: -${fmt(discount)}\nکۆ: ${fmt(total)}`;
+    }
+
+    function shareReceipt() {
+      if (!cart.length) return;
+      const customer = document.getElementById("customerInput").value.trim();
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const discount = cart.reduce((s, c) => s + Math.max(0, (c.originalPrice ?? c.price) - c.price) * c.qty, 0);
+      const txt = buildReceiptText(
+        customer,
+        cart.map(c => ({ name: c.name, qty: c.qty, originalPrice: c.originalPrice ?? c.price, soldPrice: c.price, note: c.note })),
+        total,
+        discount,
+        new Date().toLocaleString("ku-IQ")
+      );
+      navigator.clipboard?.writeText(txt);
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
     }
 
     function checkout() {
       if (!cart.length) return;
       let total = 0;
       let profit = 0;
+      let discountTotal = 0;
+
       cart.forEach(c => {
         const prod = db.products.find(p => p.id === c.id);
         if (prod) prod.qty = Math.max(0, prod.qty - c.qty);
+        const basePrice = c.originalPrice ?? c.price;
+        discountTotal += (basePrice - c.price) * c.qty;
         total += c.price * c.qty;
         profit += (c.price - c.cost) * c.qty;
       });
+
       db.sales.push({
         id: Date.now(),
         customer: document.getElementById("customerInput").value.trim(),
         total,
         profit,
+        discount: discountTotal,
+        items: cart.map(c => ({
+          id: c.id,
+          name: c.name,
+          qty: c.qty,
+          originalPrice: c.originalPrice ?? c.price,
+          soldPrice: c.price,
+          note: c.note || ""
+        })),
         date: new Date().toLocaleString("ku-IQ")
       });
+
       cart = [];
       document.getElementById("customerInput").value = "";
       saveDB();
@@ -613,13 +624,27 @@
       renderAll();
     }
 
+    function fillExp(title, note) {
+      document.getElementById("eTitle").value = title;
+      document.getElementById("eNote").value = note;
+      document.getElementById("eAmount").focus();
+    }
+
     function addExpense() {
       const title = document.getElementById("eTitle").value.trim();
+      const note = document.getElementById("eNote").value.trim();
       const amount = Number(document.getElementById("eAmount").value || 0);
       if (!title || amount <= 0) return;
-      db.expenses.push({ id: Date.now(), title, amount, date: new Date().toLocaleString("ku-IQ") });
+      db.expenses.push({ id: Date.now(), title, note, amount, date: new Date().toLocaleString("ku-IQ") });
       document.getElementById("eTitle").value = "";
+      document.getElementById("eNote").value = "";
       document.getElementById("eAmount").value = "";
+      saveDB();
+      renderAll();
+    }
+
+    function deleteExpense(id) {
+      db.expenses = db.expenses.filter(e => e.id !== id);
       saveDB();
       renderAll();
     }
@@ -627,19 +652,58 @@
     function renderExpenses() {
       document.getElementById("expenseList").innerHTML = db.expenses.slice().reverse().map(e => `
         <div class="item-row">
-          <div><strong>${e.title}</strong><div class="item-meta">${e.date}</div></div>
-          <div style="color:var(--red);font-weight:800;">${fmt(e.amount)}</div>
+          <div>
+            <strong>${e.title}</strong>
+            <div class="item-meta">${e.date}${e.note ? ` — ✏️ ${e.note}` : ""}</div>
+          </div>
+          <div class="row" style="align-items:center;">
+            <span style="color:var(--red);font-weight:800;">${fmt(e.amount)}</span>
+            <button class="btn btn-red btn-sm" onclick="deleteExpense(${e.id})">✕</button>
+          </div>
         </div>
       `).join("") || `<div class="item-meta">هیچ خەرجییەک نینە.</div>`;
     }
 
+    function deleteSale(id) {
+      const sale = db.sales.find(s => s.id === id);
+      if (!sale) return;
+      (sale.items || []).forEach(it => {
+        const prod = db.products.find(p => p.id === it.id || p.name === it.name);
+        if (prod) prod.qty += Number(it.qty || 0);
+      });
+      db.sales = db.sales.filter(s => s.id !== id);
+      saveDB();
+      renderAll();
+    }
+
     function renderHistory() {
-      document.getElementById("historyList").innerHTML = db.sales.slice().reverse().map(s => `
-        <div class="item-row">
-          <div><strong>${s.customer || "مشتەری"}</strong><div class="item-meta">${s.date} | قازانج: ${fmt(s.profit)}</div></div>
-          <div style="color:var(--gold);font-weight:800;">${fmt(s.total)}</div>
-        </div>
-      `).join("") || `<div class="item-meta">مێژوو خاڵییە.</div>`;
+      const q = (document.getElementById("historySearch")?.value || "").trim().toLowerCase();
+      const filtered = db.sales.filter(s => (s.customer || "مشتەری").toLowerCase().includes(q));
+      document.getElementById("historyList").innerHTML = filtered.slice().reverse().map(s => {
+        const lines = (s.items || []).map(it => {
+          const orig = it.originalPrice ?? it.soldPrice;
+          const d = (orig - it.soldPrice) * it.qty;
+          const dTxt = d > 0 ? ` (داشکاندن -${fmt(d)})` : "";
+          const nTxt = it.note ? ` — ✏️ ${it.note}` : "";
+          return `• ${it.name}: ئەسلی ${fmt(orig)} → دایە ${fmt(it.soldPrice)}${dTxt}${nTxt}`;
+        }).join("<br>");
+
+        return `
+          <div class="item-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>${s.customer || "مشتەری"}</strong>
+                <div class="item-meta">${s.date} | قازانج: ${fmt(s.profit)}${s.discount ? ` | کۆیا داشکاندن: -${fmt(s.discount)}` : ""}</div>
+              </div>
+              <div class="row" style="align-items:center;">
+                <span style="color:var(--gold);font-weight:800;">${fmt(s.total)}</span>
+                <button class="btn btn-red btn-sm" onclick="deleteSale(${s.id})">✕</button>
+              </div>
+            </div>
+            ${lines ? `<div class="item-meta" style="line-height:1.6;">${lines}</div>` : ""}
+          </div>
+        `;
+      }).join("") || `<div class="item-meta">مێژوو خاڵییە.</div>`;
     }
 
     function uploadLogo(e) {
@@ -673,6 +737,7 @@
     function saveSecurity() {
       const pin = document.getElementById("cfgPin").value.trim();
       db.lockEnabled = document.getElementById("cfgLockEnabled").value === "1";
+      db.autoLock = document.getElementById("cfgAutoLock").value === "1";
       if (pin) {
         if (pin.length < 4) {
           setSettingsMsg("پاسۆرد پێویستە ٤ ژمارە یان پتر بیت", true);
@@ -738,3 +803,5 @@
     if (!db.lockEnabled) document.getElementById("lockScreen").classList.add("hidden");
     renderAll();
   </script>
+</body>
+</html>
