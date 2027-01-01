@@ -740,3 +740,197 @@
   </script>
 </body>
 </html>
+function updateCartPrice(index, newPrice) {
+  const val = Number(newPrice);
+  if (Number.isNaN(val) || val < 0) return;
+  cart[index].price = val;
+  renderCart();
+}
+
+function updateCartNote(index, noteText) {
+  cart[index].note = noteText;
+}
+
+function renderCart() {
+  const el = document.getElementById("cartList");
+  if (!cart.length) {
+    el.innerHTML = `<div class="item-meta">هیچ کەلوپەلەک د پسووڵێ دا نینە.</div>`;
+    document.getElementById("cartTotal").textContent = "0";
+    return;
+  }
+
+  el.innerHTML = cart.map((c, i) => {
+    const base = c.originalPrice ?? c.price;
+    const diff = base - c.price;
+    const statusText = diff > 0
+      ? `داشکاندن: -${fmt(diff * c.qty)}`
+      : diff < 0
+        ? `زێدەکرن: +${fmt(Math.abs(diff) * c.qty)}`
+        : `بێ داشکاندن`;
+
+    return `
+      <div class="item-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>${c.name}</strong>
+            <div class="item-meta">نرخێ مەخزەنی: ${fmt(base)} | عەدەد: ${c.qty}</div>
+          </div>
+          <button class="btn btn-red" onclick="removeCart(${i})">✕</button>
+        </div>
+
+        <div class="row" style="width:100%;">
+          <input
+            type="number"
+            value="${c.price}"
+            min="0"
+            placeholder="نرخێ تو دایێ"
+            style="flex:1;padding:8px 10px;font-size:13px;"
+            onchange="updateCartPrice(${i}, this.value)"
+          />
+          <input
+            type="text"
+            value="${c.note || ""}"
+            placeholder="تێبینی (وەکی قەڵەمی)..."
+            style="flex:1.4;padding:8px 10px;font-size:13px;"
+            oninput="updateCartNote(${i}, this.value)"
+          />
+        </div>
+
+        <div class="item-meta" style="color:${diff > 0 ? '#4ade80' : 'var(--muted)'};">
+          ${statusText} — کۆیا ئەو کەلوپەلی: ${fmt(c.price * c.qty)}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById("cartTotal").textContent = fmt(total);
+}
+
+function addToCart(id) {
+  const prod = db.products.find(p => p.id === id);
+  if (!prod || prod.qty <= 0) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    if (existing.qty < prod.qty) existing.qty++;
+  } else {
+    cart.push({
+      id: prod.id,
+      name: prod.name,
+      price: prod.price,
+      originalPrice: prod.price,
+      cost: prod.cost,
+      qty: 1,
+      note: ""
+    });
+  }
+  renderCart();
+}
+
+function checkout() {
+  if (!cart.length) return;
+  let total = 0;
+  let profit = 0;
+  let discountTotal = 0;
+
+  cart.forEach(c => {
+    const prod = db.products.find(p => p.id === c.id);
+    if (prod) prod.qty = Math.max(0, prod.qty - c.qty);
+    const basePrice = c.originalPrice ?? c.price;
+    discountTotal += (basePrice - c.price) * c.qty;
+    total += c.price * c.qty;
+    profit += (c.price - c.cost) * c.qty;
+  });
+
+  db.sales.push({
+    id: Date.now(),
+    customer: document.getElementById("customerInput").value.trim(),
+    total,
+    profit,
+    discount: discountTotal,
+    items: cart.map(c => ({
+      name: c.name,
+      qty: c.qty,
+      originalPrice: c.originalPrice ?? c.price,
+      soldPrice: c.price,
+      note: c.note || ""
+    })),
+    date: new Date().toLocaleString("ku-IQ")
+  });
+
+  cart = [];
+  document.getElementById("customerInput").value = "";
+  saveDB();
+  renderAll();
+}
+
+function renderHistory() {
+  document.getElementById("historyList").innerHTML = db.sales.slice().reverse().map(s => {
+    const lines = (s.items || []).map(it => {
+      const d = (it.originalPrice ?? it.soldPrice) - it.soldPrice;
+      const dTxt = d > 0 ? ` (داشکاندن -${fmt(d * it.qty)})` : "";
+      const nTxt = it.note ? ` — ✏️ ${it.note}` : "";
+      return `• ${it.name}: ئەسلی ${fmt(it.originalPrice ?? it.soldPrice)} → دایە ${fmt(it.soldPrice)}${dTxt}${nTxt}`;
+    }).join("<br>");
+
+    return `
+      <div class="item-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+        <div style="width:100%;display:flex;justify-content:space-between;">
+          <div>
+            <strong>${s.customer || "مشتەری"}</strong>
+            <div class="item-meta">${s.date} | قازانج: ${fmt(s.profit)}${s.discount ? ` | کۆیا داشکاندن: -${fmt(s.discount)}` : ""}</div>
+          </div>
+          <div style="color:var(--gold);font-weight:800;">${fmt(s.total)}</div>
+        </div>
+        ${lines ? `<div class="item-meta" style="line-height:1.6;">${lines}</div>` : ""}
+      </div>
+    `;
+  }).join("") || `<div class="item-meta">مێژوو خاڵییە.</div>`;
+}
+
+<div class="row" style="gap:6px;flex-wrap:wrap;">
+  <button type="button" class="btn" onclick="fillExp('کرێیا دوکانێ', 'کرێیا هەیڤانە')">کرێیا دوکانێ</button>
+  <button type="button" class="btn" onclick="fillExp('کرێیا کارەبێ', 'مۆلیدە و کارەبا')">کرێیا کارەبێ</button>
+  <button type="button" class="btn" onclick="fillExp('خارن و ڤەخارن', 'تێشت و چا')">خارن و ڤەخارن</button>
+  <button type="button" class="btn" onclick="fillExp('مەسروفێ وان', 'مەسروفێ وان')">مەسروفێ وان</button>
+</div>
+<input id="eNote" placeholder="تێبینی (وەکی قەڵەمی: بۆ کێ یان چەوا...)" />
+
+<script>
+function fillExp(title, note) {
+  document.getElementById("eTitle").value = title;
+  document.getElementById("eNote").value = note;
+  document.getElementById("eAmount").focus();
+}
+
+function addExpense() {
+  const title = document.getElementById("eTitle").value.trim();
+  const note = (document.getElementById("eNote")?.value || "").trim();
+  const amount = Number(document.getElementById("eAmount").value || 0);
+  if (!title || amount <= 0) return;
+  db.expenses.push({
+    id: Date.now(),
+    title,
+    note,
+    amount,
+    date: new Date().toLocaleString("ku-IQ")
+  });
+  document.getElementById("eTitle").value = "";
+  if (document.getElementById("eNote")) document.getElementById("eNote").value = "";
+  document.getElementById("eAmount").value = "";
+  saveDB();
+  renderAll();
+}
+
+function renderExpenses() {
+  document.getElementById("expenseList").innerHTML = db.expenses.slice().reverse().map(e => `
+    <div class="item-row">
+      <div>
+        <strong>${e.title}</strong>
+        <div class="item-meta">${e.date}${e.note ? ` — ✏️ ${e.note}` : ""}</div>
+      </div>
+      <div style="color:var(--red);font-weight:800;">${fmt(e.amount)}</div>
+    </div>
+  `).join("") || `<div class="item-meta">هیچ خەرجییەک نینە.</div>`;
+}
+</script>
